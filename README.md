@@ -10,6 +10,7 @@ A building mode with autotiling for 2D games in Unity.
 - [Creating a block](#creating-a-block)
 - [Scene requirements](#scene-requirements)
 - [Settings](#settings)
+- [Build grid (optional)](#build-grid-optional)
 - [Demo scene](#demo-scene)
 
 ## Requirements
@@ -82,6 +83,9 @@ Fields of the `BuildEditor` component:
 | `forbittenZoneLayer` | Where building is not allowed |
 | `maxBuildDistance` | Building distance |
 | `durationAnimBuild` | Animation duration |
+
+## Build grid (optional)
+You can display the building grid: assign the `BuildGrid` material to any `SpriteRenderer`. The material lets you set the color, cell size and line width, and the `Scale` in the Transform sets the size of the grid area.
 
 ## Demo scene
 The following scripts **are not part of the building system** and serve only as an example: `InvController`, `InvSlots`, `ItemContainer_new`, `BuildHotbarController`, `BuildSlot`, `Player`. Use your own in your project.
