@@ -25,7 +25,7 @@ A building mode with autotiling for 2D games in Unity.
 
 ## Project structure
 ```text
-BuildEditor/     main system: scripts, shader, material
+BuildEditor/     main system: scripts, shader
 Preview Scene/   demo project
 ```
 
@@ -78,14 +78,21 @@ Fields of the `BuildEditor` component:
 | Field | Purpose |
 |---|---|
 | `grid` | `Grid` object, defines the cell size |
-| `selectionBox` | Removal frame (`SelectionBox.png` can be used) |
+| `selectionBox` | Removal frame (`SelectionBox.png` can be used, Pixels Per Unit: 16) |
 | `buildColor` | Color when building is allowed |
 | `forbittenZoneLayer` | Where building is not allowed |
 | `maxBuildDistance` | Building distance |
 | `durationAnimBuild` | Animation duration |
 
 ## Build grid (optional)
-You can display the building grid: assign the `BuildGrid` material to any `SpriteRenderer`. The material lets you set the color, cell size and line width, and the `Scale` in the Transform sets the size of the grid area.
+Displays the building grid. Requires Universal Render Pipeline (URP) with Shader Graph.
+
+The shader is in `BuildEditor/Shader/`. Both files are required: `BuildGrid.shadergraph` and `Grid.shadersubgraph`.
+
+1. Right-click `BuildGrid.shadergraph` and choose **Create → Material**.
+2. Assign the new material to any `SpriteRenderer`.
+3. Set the color (`ColorCell`), cell size (`CellSize`) and line width (`LineThickness`) in the material.
+4. Set the size of the grid area with `Scale` in the Transform.
 
 ## Demo scene
 The following scripts **are not part of the building system** and serve only as an example: `InvController`, `InvSlots`, `ItemContainer_new`, `BuildHotbarController`, `BuildSlot`, `Player`. Use your own in your project.
